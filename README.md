@@ -88,13 +88,13 @@ Edit `src/data/content.js` to update:
 - Projects (ReadySetJob, JobRecipie, etc.)
 - Contact details and social links
 
-### 4. Run dev server
+### 4. Run the project
 
 ```bash
-npm run dev
+npm start
 ```
 
-Open **`http://localhost:3000`** (dev server configured on port 3000 with `strictPort: false`)
+This starts the Vite dev server on **`http://localhost:3000`** (configured with `strictPort: false`).
 
 ### 5. Build for production
 
