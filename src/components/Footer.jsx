@@ -10,19 +10,18 @@ const ICON_MAP = {
 
 export default function Footer() {
   return (
-    <footer className="border-t border-gray-100 bg-white py-12 px-4 md:px-8 z-10 relative">
-      <div className="max-w-7xl mx-auto">
+    <footer id="footer" className="footer-section">
+      <div className="footer-container">
         <SectionDivider />
-
-        <div className="mt-8 flex flex-col md:flex-row items-center justify-between gap-6 text-sm">
-          <div className="flex items-center gap-2">
-            <span className="font-mono font-bold text-accent text-xs tracking-widest uppercase">MG</span>
-            <span className="font-semibold text-gray-900">Mahadevan G</span>
+        <div className="footer-content">
+          <div className="footer-brand">
+            <span className="footer-brand-initials">MG</span>
+            <span className="footer-brand-name">Mahadevan G</span>
           </div>
-          <p className="text-gray-500 font-mono text-xs">
+          <p className="footer-copyright">
             &copy; {new Date().getFullYear()} Mahadevan G. All rights reserved.
           </p>
-          <div className="flex gap-6 text-gray-400 text-xs font-mono">
+          <div className="footer-social">
             {socialLinks.map(({ href, label, icon }) => {
               const Comp = ICON_MAP[icon]
               return (
@@ -31,9 +30,9 @@ export default function Footer() {
                   href={href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-accent transition-colors cursor-interact"
+                  className="footer-social-link cursor-interact"
                 >
-                  <Comp className="w-4 h-4" />
+                  <Comp className="icon-w-4" />
                 </a>
               )
             })}

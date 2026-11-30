@@ -17,11 +17,8 @@ export function ScrollProgress() {
   }, [])
 
   return (
-    <div className="fixed top-0 left-0 h-[3px] z-[100] bg-white">
-      <div
-        className="h-full bg-gradient-to-r from-accent to-gray-200 shadow-[0_0_12px_rgba(37,99,235,0.5)]"
-        style={{ width: `${progress}%` }}
-      />
+    <div className="scroll-progress">
+      <div className="scroll-progress-bar" style={{ width: `${progress}%` }} />
     </div>
   )
 }
@@ -53,7 +50,7 @@ export function SectionDots() {
   }, [])
 
   return (
-    <div className="fixed right-8 top-1/2 -translate-y-1/2 z-[50] flex flex-col gap-4 pointer-events-none">
+    <div className="section-dots">
       {sections.map((id, i) => (
         <button
           key={id}
@@ -68,10 +65,7 @@ export function SectionDots() {
               }
             }
           }}
-          className={`
-            w-1.5 h-1.5 rounded-full transition-all duration-300
-            ${active === i ? "w-6 bg-accent shadow-[0_0_10px_rgba(37,99,235,0.6)]" : "bg-gray-200 hover:bg-gray-400"}
-          `}
+          className={`section-dot ${active === i ? "active" : ""}`}
           aria-label={`Jump to ${id}`}
         />
       ))}

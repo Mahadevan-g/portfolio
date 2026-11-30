@@ -1,30 +1,28 @@
-import { SectionHeader, SectionContainer, GlassCard, CodeLabel } from "@/components/ui"
+import { SectionHeader, SectionContainer } from "@/components/ui"
 import { skillGroups } from "@/data/content"
 
 export default function Skills() {
   return (
-    <SectionContainer id="skills">
+    <section id="skills" className="skills-section">
       <SectionHeader
         title="Skills"
         subtitle="Technologies and tools I work with to build modern applications."
       />
 
-      <div className="grid lg:grid-cols-3 gap-8">
+      <div className="skills-grid">
         {skillGroups.map((group) => (
-          <GlassCard key={group.title} className="p-6 flex flex-col h-full">
-            <h3 className="text-sm font-mono font-bold text-accent uppercase tracking-wider mb-6">
-              {group.title}
-            </h3>
-            <div className="flex flex-wrap gap-3">
+          <div key={group.title} className="skills-card">
+            <h3>{group.title}</h3>
+            <div className="skills-tags">
               {group.items.map((skill) => (
-                <CodeLabel key={skill} className="cursor-default">
+                <span key={skill} className="code-label cursor-default">
                   {skill}
-                </CodeLabel>
+                </span>
               ))}
             </div>
-          </GlassCard>
+          </div>
         ))}
       </div>
-    </SectionContainer>
+    </section>
   )
 }
