@@ -1,12 +1,12 @@
 # Mahadevan G — Portfolio
 
-A clean, modern, minimal personal portfolio for a Full Stack Developer. Built with React + Vite, Tailwind CSS, Three.js, GSAP, and Lenis.
+A clean, modern, minimal personal portfolio for **Mahadevan G**, Full Stack Developer (Python, React.js, AWS). Built with React + Vite, Tailwind CSS, Three.js, GSAP, and Lenis.
 
 ## ✨ Features
 
 - **Clean minimal UI** — mostly white background, one accent color (blue), big typography, lots of whitespace
 - **Three.js 3D Hero** — floating stylized laptop + abstract geometric shapes + particle field, reacts to mouse & scroll
-- **GSAP + ScrollTrigger** — text reveals on load, section transitions, parallax, pinned sections
+- **GSAP + ScrollTrigger** — text reveals on load, section transitions, parallax
 - **Lenis smooth scrolling** + custom cursor + hover effects on cards and buttons
 - **Page preloader** with animated "MG" initials and percentage counter
 - **Fully responsive** — mobile, tablet, desktop
@@ -28,39 +28,42 @@ A clean, modern, minimal personal portfolio for a Full Stack Developer. Built wi
 ```
 portfolio/
 ├── index.html
-├── vite.config.js
+├── vite.config.js          # Dev server on port 3000, strictPort: false
 ├── tailwind.config.js
 ├── postcss.config.js
 ├── package.json
+├── .gitignore
+├── README.md
 ├── public/
-│   ├── favicon.svg          # MG initials favicon
-│   ├── resume.pdf           # ADD YOUR RESUME PDF HERE
-│   └── og-image.png         # ADD YOUR OG IMAGE HERE (optional)
-└── src/
-    ├── main.jsx
-    ├── index.css
-    ├── App.jsx
-    ├── lib/
-    │   ├── utils.js
-    │   └── lenis.js
-    ├── context/
-    │   └── ScrollContext.jsx
-    ├── data/
-    │   └── content.js       # All portfolio content (bio, projects, etc.)
-    └── components/
-        ├── ui.jsx           # Shared UI primitives
-        ├── Preloader.jsx
-        ├── CustomCursor.jsx
-        ├── ScrollUI.jsx
-        ├── Hero.jsx
-        ├── HeroScene.jsx    # Three.js 3D hero scene
-        ├── About.jsx
-        ├── Skills.jsx
-        ├── Experience.jsx
-        ├── Education.jsx
-        ├── Projects.jsx
-        ├── Contact.jsx
-        └── Footer.jsx
+│   ├── favicon.svg           # MG initials favicon
+│   ├── resume.pdf            # ADD YOUR RESUME PDF HERE
+│   ├── hero.png              # Hero section background image
+│   └── icons.svg             # Custom icons
+├── src/
+│   ├── main.jsx
+│   ├── index.css
+│   ├── App.jsx               # App root, Lenis init, scroll provider
+│   ├── lib/
+│   │   ├── utils.js
+│   │   └── lenis.js
+│   ├── context/
+│   │   └── ScrollContext.jsx
+│   ├── data/
+│   │   └── content.js        # All portfolio content (bio, projects, skills, etc.)
+│   └── components/
+│       ├── ui.jsx            # Shared UI primitives (SectionHeader, GlassCard, CodeLabel, etc.)
+│       ├── Preloader.jsx     # Page preloader with MG initials & % counter
+│       ├── CustomCursor.jsx  # Desktop custom cursor
+│       ├── ScrollUI.jsx      # Scroll progress bar + section indicator dots
+│       ├── Hero.jsx          # Hero section with CTA buttons + social links
+│       ├── HeroScene.jsx     # Three.js 3D hero scene (laptop, shapes, particles)
+│       ├── About.jsx         # About section with photo, bio, stat counters
+│       ├── Skills.jsx        # Grouped skill tags
+│       ├── Experience.jsx    # Animated vertical timeline
+│       ├── Education.jsx     # Education cards
+│       ├── Projects.jsx      # Case-study cards with live/GitHub links
+│       ├── Contact.jsx       # Validated contact form + direct links
+│       └── Footer.jsx        # Footer with social links
 ```
 
 ## 🚀 Setup
@@ -68,12 +71,12 @@ portfolio/
 ### 1. Install dependencies
 
 ```bash
-npm install
+npm install --legacy-peer-deps
 ```
 
 ### 2. Add your assets
 
-- Place your resume PDF at `public/resume.pdf` (the Download Resume button links here)
+- Place your resume PDF at `public/resume.pdf` (the "Download Resume" button links here)
 - Optionally add `public/og-image.png` for social sharing
 - In `src/components/About.jsx`, replace the Unsplash photo URL with your own photo file (e.g., `/photo.jpg`)
 
@@ -91,7 +94,7 @@ Edit `src/data/content.js` to update:
 npm run dev
 ```
 
-Open http://localhost:5173
+Open **`http://localhost:3000`** (dev server configured on port 3000 with `strictPort: false`)
 
 ### 5. Build for production
 
@@ -108,6 +111,17 @@ npm run preview
 ```
 
 ## ☁️ Deployment
+
+### GitHub
+
+Your code is already pushed to: https://github.com/Mahadevan-g/portfolio.git
+
+To push future changes:
+```bash
+git add -A
+git commit -m "Your message"
+git push origin master
+```
 
 ### Vercel
 
