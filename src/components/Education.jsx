@@ -1,36 +1,34 @@
-import { SectionHeader, SectionContainer, GlassCard } from "@/components/ui"
+import { SectionHeader, SectionContainer } from "@/components/ui"
 import { GraduationCap } from "lucide-react"
 import { education } from "@/data/content"
 
 export default function Education() {
   return (
-    <SectionContainer id="education">
+    <section id="education" className="education-section">
       <SectionHeader
         title="Education"
         subtitle="Academic background and qualifications."
       />
 
-      <div className="grid lg:grid-cols-2 gap-8">
+      <div className="education-grid">
         {education.map((edu) => (
-          <GlassCard key={edu.id} className="p-6 h-full flex flex-col">
-            <div className="flex items-center gap-3 mb-4">
-              <GraduationCap className="w-5 h-5 text-accent" />
-              <span className="text-xs font-mono font-bold text-gray-400 uppercase tracking-wider">
+          <div key={edu.id} className="education-card">
+            <div className="education-card-header">
+              <GraduationCap className="w-5 h-5 education-icon" />
+              <span className="education-card-label">
                 {edu.degree.split(" ").slice(0, 2).join(" ")}
               </span>
             </div>
-            <h3 className="text-xl font-heading font-bold text-gray-900 mb-1">
-              {edu.degree}
-            </h3>
-            <p className="text-sm font-mono text-gray-500 mb-2">{edu.institution}</p>
-            <div className="flex items-center gap-2 text-xs font-mono text-gray-500 mb-auto">
+            <h3>{edu.degree}</h3>
+            <p className="education-institution">{edu.institution}</p>
+            <div className="education-meta">
               <span>{edu.year}</span>
-              <span className="w-px h-3 bg-gray-200 mx-1" />
+              <span className="education-meta-divider" />
               <span>{edu.grade}</span>
             </div>
-          </GlassCard>
+          </div>
         ))}
       </div>
-    </SectionContainer>
+    </section>
   )
 }

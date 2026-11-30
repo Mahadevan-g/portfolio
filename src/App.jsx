@@ -13,6 +13,8 @@ import Education from "@/components/Education"
 import Projects from "@/components/Projects"
 import Contact from "@/components/Contact"
 import Footer from "@/components/Footer"
+import "@/styles/base.css"
+import "@/styles/components.css"
 
 export default function App() {
   const [loaded, setLoaded] = useState(false)
@@ -29,17 +31,11 @@ export default function App() {
   return (
     <ScrollProgressProvider>
       <div className="relative min-h-screen bg-white overflow-x-hidden">
-        {/* Preloader */}
         {!loaded && <Preloader />}
-
-        {/* 3D Hero Scene (fixed behind hero content) */}
         {!loaded && <HeroScene />}
-
-        {/* Scroll UI */}
         <ScrollProgress />
         <SectionDots />
         <CustomCursor />
-
         <main>
           <Hero />
           <About />
